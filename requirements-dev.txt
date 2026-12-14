@@ -1,0 +1,4 @@
+# Local tools for data preparation, scoring and tests.
+# requirements.txt (training) is written later from the working Kaggle install.
+pytest
+scikit-learn

@@ -1,0 +1,17 @@
+# data (rebuild with scripts/download_data.sh and scripts/prepare_data.py)
+data/raw/
+data/processed/
+# training and export outputs
+runs/
+export/*.gguf
+export/merged/
+# secrets
+.env
+.env.*
+kaggle.json
+# python and system
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
