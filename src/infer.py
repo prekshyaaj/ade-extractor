@@ -7,7 +7,7 @@ import argparse
 import json
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 from src.prompt import build_prompt, pick_fewshot
 
@@ -16,14 +16,23 @@ BATCH_SIZE = 16
 
 
 # Step 1: get Qwen ready
-def load_model(name):
-    """Load the tokenizer and model on the best device available."""
+def load_model(name, four_bit=False, gpu=0):
+    """Load the tokenizer and model on the best device available.
+
+    four_bit stores the weights in less space, so a big model fits on one Kaggle GPU (needs an NVIDIA GPU).
+    """
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu" 
     #since i hv kaggle so there ill run on nvdia gpu so itll choose cuda else mps on my mac
     dtype = torch.float32 if device == "cpu" else torch.float16
     tokenizer = AutoTokenizer.from_pretrained(name)
     tokenizer.padding_side = "left"     # so every prompt ends right where the answer starts
-    model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device).eval()
+    if four_bit:
+        small = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                   bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
+        model = AutoModelForCausalLM.from_pretrained(
+            name, dtype=torch.float16, quantization_config=small, device_map={"": gpu}).eval()
+    else:
+        model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype).to(device).eval()
     return tokenizer, model
 
 

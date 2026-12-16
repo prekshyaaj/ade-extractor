@@ -2,6 +2,7 @@
 
 System 1 = untrained Qwen 1.5B, zero-shot
 System 2 = untrained Qwen 1.5B, few-shot (5 solved examples in the prompt)
+System 3 = untrained Qwen 14B, few-shot with the same 5 examples (4-bit, one copy on each GPU)
 
 Full run:   python -m scripts.run_system --system 1 --split val
 Quick try:  python -m scripts.run_system --system 1 --split val --limit 20
@@ -9,7 +10,10 @@ Quick try:  python -m scripts.run_system --system 1 --split val --limit 20
 import argparse
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+import torch
 
 from src.evaluate import evaluate, git_commit
 from src.infer import BATCH_SIZE, MAX_NEW_TOKENS, load_model, predict, read_jsonl
@@ -19,7 +23,23 @@ BASE_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 SYSTEMS = {
     1: {"name": "base_zeroshot", "model": BASE_MODEL, "fewshot": False},
     2: {"name": "base_fewshot", "model": BASE_MODEL, "fewshot": True},
+    3: {"name": "large_fewshot", "model": "Qwen/Qwen2.5-14B-Instruct", "fewshot": True, "four_bit": True},
 }
+
+
+def load_copies(config):
+    """Usually one copy of the model. The big 4-bit model gets one copy on each GPU, to save time."""
+    if config.get("four_bit"):
+        return [load_model(config["model"], four_bit=True, gpu=g) for g in range(torch.cuda.device_count())]
+    return [load_model(config["model"])]
+
+
+def predict_on_copies(copies, rows, examples):
+    """Each copy answers its own batch at the same time. Answers stay in the order of the rows."""
+    batches = [rows[i:i + BATCH_SIZE] for i in range(0, len(rows), BATCH_SIZE)]
+    with ThreadPoolExecutor(len(copies)) as pool:
+        answers = pool.map(lambda copy, batch: predict(*copy, batch, examples), copies, batches)
+        return [p for batch in answers for p in batch]
 
 
 def main():
@@ -48,24 +68,28 @@ def main():
         save_fewshot_ids(examples)
 
     # Step 3: run the model, saving answers as they come
-    tokenizer, model = load_model(config["model"])
-    print(f"Running {name} on {len(rows)} sentences ({model.device})", flush=True)
+    if config.get("four_bit") and not torch.cuda.is_available():
+        raise SystemExit("System 3 needs an NVIDIA GPU: run it on Kaggle with the GPU turned on")
+    copies = load_copies(config)
+    devices = ", ".join(str(model.device) for _, model in copies)
+    print(f"Running {name} on {len(rows)} sentences ({devices})", flush=True)
     pred_file = Path("results/preds") / f"{name}.jsonl"
     pred_file.parent.mkdir(parents=True, exist_ok=True)
     predictions, start = [], time.time()
     with open(pred_file, "w", encoding="utf-8") as f:
-        for i in range(0, len(rows), BATCH_SIZE):
-            batch = predict(tokenizer, model, rows[i:i + BATCH_SIZE], examples)
+        step = BATCH_SIZE * len(copies)
+        for i in range(0, len(rows), step):
+            batch = predict_on_copies(copies, rows[i:i + step], examples)
             predictions += batch
             for p in batch:
                 f.write(json.dumps(p, ensure_ascii=False) + "\n")
             f.flush()
-            if i // BATCH_SIZE % 10 == 0:
+            if i // step % 10 == 0:
                 print(f"  {len(predictions)}/{len(rows)} done, {time.time() - start:.0f}s", flush=True)
 
     # Step 4: score the answers and save the scores
     metrics = evaluate(rows, predictions)
-    metrics["config"] = {**config, "max_new_tokens": MAX_NEW_TOKENS, "batch_size": BATCH_SIZE}
+    metrics["config"] = {**config, "max_new_tokens": MAX_NEW_TOKENS, "batch_size": BATCH_SIZE, "gpu_copies": len(copies)}
     metrics["run_seconds"] = round(time.time() - start)
     metrics["git_commit"] = git_commit()
     metrics_file = Path("results/metrics") / f"{name}.json"
