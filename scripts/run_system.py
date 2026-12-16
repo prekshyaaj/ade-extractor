@@ -23,7 +23,7 @@ BASE_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 SYSTEMS = {
     1: {"name": "base_zeroshot", "model": BASE_MODEL, "fewshot": False},
     2: {"name": "base_fewshot", "model": BASE_MODEL, "fewshot": True},
-    3: {"name": "large_fewshot", "model": "Qwen/Qwen2.5-14B-Instruct", "fewshot": True, "four_bit": True},
+    3: {"name": "qwen14b_fewshot", "model": "Qwen/Qwen2.5-14B-Instruct", "fewshot": True, "four_bit": True},
 }
 
 

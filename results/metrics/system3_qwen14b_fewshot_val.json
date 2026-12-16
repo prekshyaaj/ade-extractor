@@ -1,0 +1,29 @@
+{
+  "n": 2013,
+  "strict": {
+    "precision": 0.3214596003475239,
+    "recall": 0.6502636203866432,
+    "f1": 0.43023255813953487
+  },
+  "ci_low": 0.3918501114385191,
+  "ci_high": 0.46631561291862145,
+  "relaxed": {
+    "precision": 0.4109470026064292,
+    "recall": 0.8312829525483304,
+    "f1": 0.55
+  },
+  "json_validity": 0.998012916045703,
+  "false_positive_rate": 0.27411477411477414,
+  "hallucination_rate": 0.036490008688097306,
+  "config": {
+    "name": "qwen14b_fewshot",
+    "model": "Qwen/Qwen2.5-14B-Instruct",
+    "fewshot": true,
+    "four_bit": true,
+    "max_new_tokens": 256,
+    "batch_size": 16,
+    "gpu_copies": 2
+  },
+  "run_seconds": 2138,
+  "git_commit": "fcb02cbe5d67c955aa1729149a301b8c99d93088"
+}
