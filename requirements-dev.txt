@@ -2,3 +2,6 @@
 # requirements.txt (training) is written later from the working Kaggle install.
 pytest
 scikit-learn
+# running the small model on the Mac
+torch
+transformers
