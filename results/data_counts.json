@@ -1,0 +1,46 @@
+{
+  "raw": {
+    "pair_lines": 6821,
+    "negative_lines": 16695
+  },
+  "dropped_pairs": 0,
+  "duplicates": {
+    "positive_duplicates_removed": 1,
+    "negatives_removed_same_as_negative": 71
+  },
+  "after_dedup": {
+    "sentences": 20895,
+    "positive": 4271,
+    "negative": 16624,
+    "pairs": 6632,
+    "papers": 2972
+  },
+  "train_before_balancing": {
+    "sentences": 16712,
+    "positive": 3451,
+    "negative": 13261,
+    "pairs": 5341,
+    "papers": 2377
+  },
+  "train": {
+    "sentences": 6902,
+    "positive": 3451,
+    "negative": 3451,
+    "pairs": 5341,
+    "papers": 2199
+  },
+  "val": {
+    "sentences": 2013,
+    "positive": 375,
+    "negative": 1638,
+    "pairs": 571,
+    "papers": 297
+  },
+  "test": {
+    "sentences": 2170,
+    "positive": 445,
+    "negative": 1725,
+    "pairs": 720,
+    "papers": 298
+  }
+}
