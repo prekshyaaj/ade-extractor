@@ -1,6 +1,7 @@
 # data (rebuild with scripts/download_data.sh and scripts/prepare_data.py)
 data/raw/
 data/processed/
+data/cache/
 # training and export outputs
 runs/
 export/*.gguf

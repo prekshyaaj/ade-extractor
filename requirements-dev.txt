@@ -5,3 +5,5 @@ scikit-learn
 # running the small model on the Mac
 torch
 transformers
+# PubMed search for the agent
+requests

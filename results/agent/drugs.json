@@ -1,0 +1,169 @@
+{
+  "seed": 13,
+  "picked_on": "2026-12-25",
+  "min_case_reports": 20,
+  "dev": [
+    {
+      "drug": "deferoxamine",
+      "case_reports": 290
+    },
+    {
+      "drug": "rivastigmine",
+      "case_reports": 134
+    },
+    {
+      "drug": "sorafenib",
+      "case_reports": 1048
+    },
+    {
+      "drug": "spironolactone",
+      "case_reports": 762
+    },
+    {
+      "drug": "metformin",
+      "case_reports": 1307
+    },
+    {
+      "drug": "acyclovir",
+      "case_reports": 3091
+    },
+    {
+      "drug": "oxacillin",
+      "case_reports": 257
+    },
+    {
+      "drug": "alfuzosin",
+      "case_reports": 20
+    },
+    {
+      "drug": "dalbavancin",
+      "case_reports": 68
+    },
+    {
+      "drug": "montelukast",
+      "case_reports": 236
+    }
+  ],
+  "test": [
+    {
+      "drug": "chlordiazepoxide",
+      "case_reports": 60
+    },
+    {
+      "drug": "aripiprazole",
+      "case_reports": 1069
+    },
+    {
+      "drug": "betamethasone",
+      "case_reports": 706
+    },
+    {
+      "drug": "heparin",
+      "case_reports": 9499
+    },
+    {
+      "drug": "bexarotene",
+      "case_reports": 135
+    },
+    {
+      "drug": "haloperidol decanoate",
+      "case_reports": 33
+    },
+    {
+      "drug": "pindolol",
+      "case_reports": 62
+    },
+    {
+      "drug": "ifosfamide",
+      "case_reports": 1503
+    },
+    {
+      "drug": "varenicline",
+      "case_reports": 102
+    },
+    {
+      "drug": "hydroxyurea",
+      "case_reports": 1328
+    },
+    {
+      "drug": "amoxicillin",
+      "case_reports": 2286
+    },
+    {
+      "drug": "nicardipine",
+      "case_reports": 264
+    },
+    {
+      "drug": "fludarabine",
+      "case_reports": 928
+    },
+    {
+      "drug": "tetrabenazine",
+      "case_reports": 132
+    },
+    {
+      "drug": "doxazosin",
+      "case_reports": 124
+    },
+    {
+      "drug": "benazepril",
+      "case_reports": 43
+    },
+    {
+      "drug": "cholestyramine",
+      "case_reports": 374
+    },
+    {
+      "drug": "diphenhydramine",
+      "case_reports": 609
+    },
+    {
+      "drug": "acitretin",
+      "case_reports": 785
+    },
+    {
+      "drug": "theophylline",
+      "case_reports": 810
+    },
+    {
+      "drug": "paliperidone",
+      "case_reports": 263
+    },
+    {
+      "drug": "labetalol",
+      "case_reports": 316
+    },
+    {
+      "drug": "clobetasol",
+      "case_reports": 376
+    },
+    {
+      "drug": "lorazepam",
+      "case_reports": 874
+    },
+    {
+      "drug": "celecoxib",
+      "case_reports": 315
+    },
+    {
+      "drug": "aminophylline",
+      "case_reports": 268
+    },
+    {
+      "drug": "gemfibrozil",
+      "case_reports": 142
+    },
+    {
+      "drug": "cromolyn",
+      "case_reports": 92
+    },
+    {
+      "drug": "quinapril",
+      "case_reports": 27
+    },
+    {
+      "drug": "regadenoson",
+      "case_reports": 47
+    }
+  ]
+}

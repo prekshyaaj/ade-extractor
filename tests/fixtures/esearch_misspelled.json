@@ -1,0 +1,29 @@
+{
+  "header": {
+    "type": "esearch",
+    "version": "0.3"
+  },
+  "esearchresult": {
+    "count": "120854",
+    "retmax": "3",
+    "retstart": "0",
+    "idlist": [
+      "33258894",
+      "34391534",
+      "33253610"
+    ],
+    "translationset": [
+      {
+        "from": "hearing loss",
+        "to": "\"hearing loss\"[MeSH Terms] OR (\"hearing\"[All Fields] AND \"loss\"[All Fields]) OR \"hearing loss\"[All Fields]"
+      }
+    ],
+    "querytranslation": "\"hearing loss\"[MeSH Terms] OR (\"hearing\"[All Fields] AND \"loss\"[All Fields]) OR \"hearing loss\"[All Fields]",
+    "errorlist": {
+      "phrasesnotfound": [
+        "azithromycn"
+      ],
+      "fieldsnotfound": []
+    }
+  }
+}
