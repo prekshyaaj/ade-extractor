@@ -73,3 +73,41 @@ def test_answer_on_the_last_step_is_kept(run):
     searches = [wants_search(f"try {i}") for i in range(graph.MAX_STEPS - 1)]
     state, llm, search = run(searches + [AIMessage("answer")])
     assert state["messages"][-1].content == "answer"
+
+
+def evidence_from(*pmids):
+    """A fake tool result whose evidence comes from these papers."""
+    return Mock(return_value={"evidence": [{"effect": "rash", "sentences": {pmid: ["A rash."] for pmid in pmids}}]})
+
+
+def test_real_paper_ids_pass_the_check(run):
+    replies = [wants_search("x"), AIMessage("Rash (PMID: 1234567, 7654321).")]
+    state, llm, _ = run(replies, evidence_from("1234567", "7654321"))
+    assert state["fixes"] == 0 and state["steps"] == 2
+
+
+def test_wrong_paper_id_is_sent_back_and_fixed(run):
+    replies = [wants_search("x"), AIMessage("Rash (PMID: 9999999)."), AIMessage("Rash (PMID: 1234567).")]
+    state, llm, _ = run(replies, evidence_from("1234567"))
+    assert "9999999" in state["messages"][-2].content           # the message that asks for the fix
+    assert state["messages"][-1].content == "Rash (PMID: 1234567)."
+    assert state["fixes"] == 1 and state["steps"] == 3
+
+
+def test_still_wrong_after_one_fix_gets_a_warning(run):
+    wrong = "Rash (PMID: 9999999)."
+    state, llm, _ = run([wants_search("x"), AIMessage(wrong), AIMessage(wrong)], evidence_from("1234567"))
+    assert "Warning" in state["messages"][-1].content
+    assert llm.invoke.call_count == 3
+
+
+def test_wrong_id_on_the_last_step_gets_a_warning(run):
+    searches = [wants_search(f"try {i}") for i in range(graph.MAX_STEPS - 1)]
+    state, llm, _ = run(searches + [AIMessage("Rash (PMID: 9999999).")], evidence_from("1234567"))
+    assert "Warning" in state["messages"][-1].content
+    assert state["steps"] == graph.MAX_STEPS
+
+
+def test_short_old_paper_ids_are_checked_but_other_numbers_are_not(run):
+    messages = [AIMessage("In 2019, 5000 patients took 500 mg (PMID: 54321).")]
+    assert graph.unknown_pmids(messages) == ["54321"]

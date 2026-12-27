@@ -1,5 +1,6 @@
 """The drug-safety agent: an LLM that decides when to search PubMed and when to answer."""
 import json
+import re
 import sys
 from typing import Annotated, TypedDict
 
@@ -10,6 +11,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
+from src.agent.extract import extract_ades
 from src.agent.tools import search_pubmed
 
 load_dotenv()       # reads the Gemini and LangSmith keys from .env
@@ -20,9 +22,11 @@ LIMIT_MESSAGE = "I couldn't find enough evidence within my search limit, so I ca
 
 SYSTEM_PROMPT = """You answer questions about the side effects of medicines, using PubMed.
 
-- Use only papers returned by search_pubmed, never your memory. Give a PMID for every side effect.
-- Cite a paper only if its title or abstract supports what you say.
-- If the papers don't support an answer, say there is not enough evidence and cite nothing.
+- First use search_pubmed. Then give extract_ades the 5 papers that fit the question best.
+- Name only side effects from the evidence that extract_ades returns, never from your memory. Give the PMID for each.
+- Use an effect only if its sentence really says that the drug caused it. Ignore the others.
+- Never put one drug's effects or PMIDs under another drug.
+- If the evidence doesn't support an answer, try other papers once. If they still don't, say there is not enough evidence and cite nothing.
 - If a search finds nothing or gives a warning, fix the spelling or try other words.
 - If a search fails, say the search failed. That is not the same as finding no side effects.
 - Never give a dose, or tell someone to start or stop a medicine. Suggest a doctor or pharmacist.
@@ -36,10 +40,11 @@ SYSTEM_PROMPT = """You answer questions about the side effects of medicines, usi
 class State(TypedDict):
     messages: Annotated[list, add_messages]     # add_messages: add new messages, don't replace the old ones i.e. append to list
     steps: int                                  # how many times the LLM has been asked
+    fixes: int                                  # how many times an answer was sent back for wrong paper IDs
 
 
 # every tool the agent has: to add or remove a tool, change only this list
-TOOLS = {"search_pubmed": search_pubmed}
+TOOLS = {"search_pubmed": search_pubmed, "extract_ades": extract_ades}
 
 llm = ChatGoogleGenerativeAI(model=MODEL)       # no temperature: this model ignores it, so answers can vary
 llm_with_tools = llm.bind_tools(list(TOOLS.values()))    # tells the LLM the tool's name, description and inputs
@@ -69,11 +74,12 @@ def tools(state):
 # Piece 4: the decision after every planner step, made by code and not by the LLM
 #this is a conditional edge as it just chooses the next arrow
 def next_step(state):
-    if not state["messages"][-1].tool_calls:    # no tool asked for, so this is the final answer
+    steps_left = state["steps"] < MAX_STEPS
+    if state["messages"][-1].tool_calls:        # wants a tool: run it, unless all the steps are used
+        return "tools" if steps_left else "limit"
+    if not unknown_pmids(state["messages"]):    # an answer, and every paper ID in it is real evidence
         return END
-    if state["steps"] >= MAX_STEPS:             # wants another tool, but has used all its steps
-        return "limit"
-    return "tools"
+    return "fix" if steps_left and state["fixes"] == 0 else "warn"      # only one chance to fix it
 
 
 # the limit node, which gives an honest message instead of a guess
@@ -83,23 +89,56 @@ def limit(state):
 #note: we have kept a separate limit node as nxt_step is just a conditional edge so it wont affect the state 
 
 
+# Piece 6: check that every paper ID in the answer came from the evidence
+def unknown_pmids(messages):
+    """The paper IDs in the last message that are not in any evidence table."""
+    answer = messages[-1].text
+    cited = set(re.findall(r"\b\d{7,8}\b", answer))             # paper IDs usually have 7 or 8 digits
+    cited |= set(re.findall(r"PMIDs?:?\s*(\d+)", answer))       # older ones are shorter, but follow the word PMID
+    known = set()
+    for message in messages:
+        if message.type == "tool":
+            for row in json.loads(message.content).get("evidence", []):
+                known |= set(row["sentences"])                  # its keys are the paper IDs
+    return sorted(cited - known)
+
+
+# the fix node, which sends the answer back to the LLM once
+def fix(state):
+    wrong = ", ".join(unknown_pmids(state["messages"]))
+    return {"fixes": state["fixes"] + 1, "messages": [HumanMessage(
+        f"These paper IDs in your answer are not in the evidence from extract_ades: {wrong}. Write the full answer "
+        "again using only the evidence, and remove any claim it does not support. Don't mention this check.")]}
+
+
+# the warn node, used if the fixed answer still has a wrong ID or no steps are left
+def warn(state):
+    wrong = ", ".join(unknown_pmids(state["messages"]))
+    return {"messages": [AIMessage(
+        f"{state['messages'][-1].text}\n\nWarning: these paper IDs could not be checked, so don't rely on them: {wrong}.")]}
+
+
 # Piece 5: connect the boxes with arrows
 builder = StateGraph(State)
 builder.add_node("planner", planner)
 builder.add_node("tools", tools)
 builder.add_node("limit", limit)
+builder.add_node("fix", fix)
+builder.add_node("warn", warn)
 
 builder.add_edge(START, "planner")
-builder.add_conditional_edges("planner", next_step, ["tools", "limit", END])    # next_step picks one of these
+builder.add_conditional_edges("planner", next_step, ["tools", "limit", "fix", "warn", END])    # next_step picks one of these
 builder.add_edge("tools", "planner")        # the arrow back, which makes it a loop
 builder.add_edge("limit", END)
+builder.add_edge("fix", "planner")          # the LLM writes the answer again
+builder.add_edge("warn", END)
 
 agent = builder.compile()       # checks the connections and makes it ready to run
 
 
 def ask(question):
     """Ask the agent one question. Returns the final state: all the messages and the step count."""
-    return agent.invoke({"messages": [HumanMessage(question)], "steps": 0})
+    return agent.invoke({"messages": [HumanMessage(question)], "steps": 0, "fixes": 0})
 
 
 if __name__ == "__main__":      # python -m src.agent.graph "your question"

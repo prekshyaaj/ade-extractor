@@ -11,3 +11,5 @@ requests
 langgraph
 langchain-google-genai
 python-dotenv
+# splitting abstracts into sentences
+pysbd
