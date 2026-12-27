@@ -1,0 +1,1262 @@
+{
+  "planner": "gemini-3.5-flash-lite",
+  "extractor": "qwen2.5:1.5b-instruct-q8_0",
+  "rows": [
+    {
+      "system": "script",
+      "drug": "deferoxamine",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "discomfort",
+        "demanding nature",
+        "unwilling or unable to comply"
+      ],
+      "answer": "Side effects reported for deferoxamine:\n- discomfort: 1 paper(s) (PMID: 17353569)\n- demanding nature: 1 paper(s) (PMID: 17353569)\n- unwilling or unable to comply: 1 paper(s) (PMID: 17353569)",
+      "on_label": [
+        "discomfort"
+      ],
+      "not_on_label": [
+        "demanding nature",
+        "unwilling or unable to comply"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "rivastigmine",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "inhibiting the breakdown of acetylcholine",
+        "mild, moderate or severe dementia",
+        "cheis",
+        "fewer patients",
+        "inter-ictal delirium-severity",
+        "delirium rating scale-revised-98",
+        "ect-characteristics",
+        "side-effects",
+        "dementia",
+        "very uncertain",
+        "very low-certainty evidence",
+        "significant effect"
+      ],
+      "answer": "Side effects reported for rivastigmine:\n- inhibiting the breakdown of acetylcholine: 1 paper(s) (PMID: 16437532)\n- mild, moderate or severe dementia: 1 paper(s) (PMID: 16437532)\n- cheis: 1 paper(s) (PMID: 16437532)\n- fewer patients: 1 paper(s) (PMID: 16437532)\n- inter-ictal delirium-severity: 1 paper(s) (PMID: 35911242)\n- delirium rating scale-revised-98: 1 paper(s) (PMID: 35911242)\n- ect-characteristics: 1 paper(s) (PMID: 35911242)\n- side-effects: 1 paper(s) (PMID: 35911242)\n- dementia: 1 paper(s) (PMID: 33704781)\n- very uncertain: 1 paper(s) (PMID: 33704781)\n- very low-certainty evidence: 1 paper(s) (PMID: 33704781)\n- significant effect: 1 paper(s) (PMID: 38439609)",
+      "on_label": [
+        "dementia"
+      ],
+      "not_on_label": [
+        "cheis",
+        "delirium rating scale-revised-98",
+        "ect-characteristics",
+        "fewer patients",
+        "inhibiting the breakdown of acetylcholine",
+        "inter-ictal delirium-severity",
+        "mild, moderate or severe dementia",
+        "side-effects",
+        "significant effect",
+        "very low-certainty evidence",
+        "very uncertain"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "sorafenib",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "cutaneous adverse effects",
+        "rash",
+        "adverse effects",
+        "long-term efficacy",
+        "low incidence of life-threatening toxicities",
+        "benefits",
+        "hand-foot syndrome",
+        "fever",
+        "hematopoietic stem-cell transplant",
+        "hematopoietic stem-cell transplant more frequently",
+        "event-free survival",
+        "disease-free survival",
+        "relapse risk",
+        "improve outcomes",
+        "improve outcomes in pediatric har flt3/itd+ aml",
+        "disruptive activity at intracellular c-raf, b-raf and mutant braf receptors",
+        "progression free survival",
+        "diarrhea",
+        "fatigue",
+        "hand-foot skin reactions",
+        "hypertension",
+        "clinically manageable side effects",
+        "response rates",
+        "cutaneous reactions",
+        "cutaneous reaction",
+        "hand-foot skin reaction",
+        "grade 3 hand-foot skin reaction",
+        "dose reduction",
+        "cutaneous adverse events"
+      ],
+      "answer": "Side effects reported for sorafenib:\n- cutaneous adverse effects: 2 paper(s) (PMID: 24766821, 18645140)\n- rash: 2 paper(s) (PMID: 35349331, 19542731)\n- adverse effects: 1 paper(s) (PMID: 25495944)\n- long-term efficacy: 1 paper(s) (PMID: 25495944)\n- low incidence of life-threatening toxicities: 1 paper(s) (PMID: 25495944)\n- benefits: 1 paper(s) (PMID: 25495944)\n- hand-foot syndrome: 1 paper(s) (PMID: 35349331)\n- fever: 1 paper(s) (PMID: 35349331)\n- hematopoietic stem-cell transplant: 1 paper(s) (PMID: 35349331)\n- hematopoietic stem-cell transplant more frequently: 1 paper(s) (PMID: 35349331)\n- event-free survival: 1 paper(s) (PMID: 35349331)\n- disease-free survival: 1 paper(s) (PMID: 35349331)\n- relapse risk: 1 paper(s) (PMID: 35349331)\n- improve outcomes: 1 paper(s) (PMID: 35349331)\n- improve outcomes in pediatric har flt3/itd+ aml: 1 paper(s) (PMID: 35349331)\n- disruptive activity at intracellular c-raf, b-raf and mutant braf receptors: 1 paper(s) (PMID: 19542731)\n- progression free survival: 1 paper(s) (PMID: 19542731)\n- diarrhea: 1 paper(s) (PMID: 19542731)\n- fatigue: 1 paper(s) (PMID: 19542731)\n- hand-foot skin reactions: 1 paper(s) (PMID: 19542731)\n- hypertension: 1 paper(s) (PMID: 19542731)\n- clinically manageable side effects: 1 paper(s) (PMID: 19542731)\n- response rates: 1 paper(s) (PMID: 19542731)\n- cutaneous reactions: 1 paper(s) (PMID: 18645140)\n- cutaneous reaction: 1 paper(s) (PMID: 18645140)\n- hand-foot skin reaction: 1 paper(s) (PMID: 18645140)\n- grade 3 hand-foot skin reaction: 1 paper(s) (PMID: 18645140)\n- dose reduction: 1 paper(s) (PMID: 18645140)\n- cutaneous adverse events: 1 paper(s) (PMID: 18645140)",
+      "on_label": [
+        "diarrhea",
+        "fatigue",
+        "hand-foot skin reaction",
+        "hypertension",
+        "rash"
+      ],
+      "not_on_label": [
+        "adverse effects",
+        "benefits",
+        "clinically manageable side effects",
+        "cutaneous adverse effects",
+        "cutaneous adverse events",
+        "cutaneous reaction",
+        "cutaneous reactions",
+        "disease-free survival",
+        "disruptive activity at intracellular c-raf, b-raf and mutant braf receptors",
+        "dose reduction",
+        "event-free survival",
+        "fever",
+        "grade 3 hand-foot skin reaction",
+        "hand-foot skin reactions",
+        "hand-foot syndrome",
+        "hematopoietic stem-cell transplant",
+        "hematopoietic stem-cell transplant more frequently",
+        "improve outcomes",
+        "improve outcomes in pediatric har flt3/itd+ aml",
+        "long-term efficacy",
+        "low incidence of life-threatening toxicities",
+        "progression free survival",
+        "relapse risk",
+        "response rates"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "spironolactone",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "lightheadedness",
+        "headache",
+        "menstrual irregularities",
+        "steroidal mineralocorticoid receptor antagonist (mra)",
+        "reduced hf events",
+        "aldosterone receptor antagonist",
+        "anti-androgenic effect",
+        "hirsutism",
+        "female pattern androgenetic alopecia",
+        "acne"
+      ],
+      "answer": "Side effects reported for spironolactone:\n- lightheadedness: 1 paper(s) (PMID: 40875941)\n- headache: 1 paper(s) (PMID: 40875941)\n- menstrual irregularities: 1 paper(s) (PMID: 40875941)\n- steroidal mineralocorticoid receptor antagonist (mra): 1 paper(s) (PMID: 39584253)\n- reduced hf events: 1 paper(s) (PMID: 39584253)\n- aldosterone receptor antagonist: 1 paper(s) (PMID: 35038224)\n- anti-androgenic effect: 1 paper(s) (PMID: 35038224)\n- hirsutism: 1 paper(s) (PMID: 35038224)\n- female pattern androgenetic alopecia: 1 paper(s) (PMID: 35038224)\n- acne: 1 paper(s) (PMID: 37468231)",
+      "on_label": [
+        "headache"
+      ],
+      "not_on_label": [
+        "acne",
+        "aldosterone receptor antagonist",
+        "anti-androgenic effect",
+        "female pattern androgenetic alopecia",
+        "hirsutism",
+        "lightheadedness",
+        "menstrual irregularities",
+        "reduced hf events",
+        "steroidal mineralocorticoid receptor antagonist (mra"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "metformin",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "lowering blood glucose",
+        "vitamin b12 deficiency",
+        "serum vitamin b12 concentrations",
+        "reproductive toxicant",
+        "glucose-lowering drug",
+        "unknown",
+        "genital birth defects",
+        "reproductive side effects",
+        "reduce the circulating level of testosterone",
+        "reduce the circulating level of testosterone in both men and women",
+        "cmf-induced neurotoxicity",
+        "type 2 diabetes",
+        "side-effects",
+        "-3.32 kg",
+        "-4.57 to -2.07",
+        "marked decrease in body mass index",
+        "body mass index",
+        "maintain the effects from 12 to 24 weeks"
+      ],
+      "answer": "Side effects reported for metformin:\n- lowering blood glucose: 1 paper(s) (PMID: 37167532)\n- vitamin b12 deficiency: 1 paper(s) (PMID: 37167532)\n- serum vitamin b12 concentrations: 1 paper(s) (PMID: 37167532)\n- reproductive toxicant: 1 paper(s) (PMID: 36339411)\n- glucose-lowering drug: 1 paper(s) (PMID: 36339411)\n- unknown: 1 paper(s) (PMID: 36339411)\n- genital birth defects: 1 paper(s) (PMID: 36339411)\n- reproductive side effects: 1 paper(s) (PMID: 36339411)\n- reduce the circulating level of testosterone: 1 paper(s) (PMID: 36339411)\n- reduce the circulating level of testosterone in both men and women: 1 paper(s) (PMID: 36339411)\n- cmf-induced neurotoxicity: 1 paper(s) (PMID: 38235866)\n- type 2 diabetes: 1 paper(s) (PMID: 38235866)\n- side-effects: 1 paper(s) (PMID: 550448)\n- -3.32 kg: 1 paper(s) (PMID: 39509416)\n- -4.57 to -2.07: 1 paper(s) (PMID: 39509416)\n- marked decrease in body mass index: 1 paper(s) (PMID: 39509416)\n- body mass index: 1 paper(s) (PMID: 39509416)\n- maintain the effects from 12 to 24 weeks: 1 paper(s) (PMID: 39509416)",
+      "on_label": [
+        "type 2 diabetes",
+        "vitamin b12 deficiency"
+      ],
+      "not_on_label": [
+        "3.32 kg",
+        "4.57 to -2.07",
+        "body mass index",
+        "cmf-induced neurotoxicity",
+        "genital birth defects",
+        "glucose-lowering drug",
+        "lowering blood glucose",
+        "maintain the effects from 12 to 24 weeks",
+        "marked decrease in body mass index",
+        "reduce the circulating level of testosterone",
+        "reduce the circulating level of testosterone in both men and women",
+        "reproductive side effects",
+        "reproductive toxicant",
+        "serum vitamin b12 concentrations",
+        "side-effects",
+        "unknown"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "acyclovir",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "amino acid ester prodrug of acyclovir",
+        "acyclovir",
+        "54%",
+        "20%",
+        "oral acyclovir",
+        "plasma auc",
+        "intravenous administration",
+        "10 mg/kg",
+        "every 8 hours",
+        "length of the episode",
+        "improved bioavailability",
+        "as efficacious",
+        "allergic contact dermatitis",
+        "positive reactions",
+        "patch testing",
+        "advantages",
+        "adverse effects",
+        "acute kidney injury",
+        "aki"
+      ],
+      "answer": "Side effects reported for acyclovir:\n- amino acid ester prodrug of acyclovir: 1 paper(s) (PMID: 9034421)\n- acyclovir: 1 paper(s) (PMID: 9034421)\n- 54%: 1 paper(s) (PMID: 9034421)\n- 20%: 1 paper(s) (PMID: 9034421)\n- oral acyclovir: 1 paper(s) (PMID: 9034421)\n- plasma auc: 1 paper(s) (PMID: 9034421)\n- intravenous administration: 1 paper(s) (PMID: 9034421)\n- 10 mg/kg: 1 paper(s) (PMID: 9034421)\n- every 8 hours: 1 paper(s) (PMID: 9034421)\n- length of the episode: 1 paper(s) (PMID: 9034421)\n- improved bioavailability: 1 paper(s) (PMID: 9034421)\n- as efficacious: 1 paper(s) (PMID: 9034421)\n- allergic contact dermatitis: 1 paper(s) (PMID: 27658557)\n- positive reactions: 1 paper(s) (PMID: 27658557)\n- patch testing: 1 paper(s) (PMID: 27658557)\n- advantages: 1 paper(s) (PMID: 3941520)\n- adverse effects: 1 paper(s) (PMID: 3941520)\n- acute kidney injury: 1 paper(s) (PMID: 29187701)\n- aki: 1 paper(s) (PMID: 29187701)",
+      "on_label": [
+        "10 mg/kg",
+        "20",
+        "acyclovir",
+        "oral acyclovir",
+        "patch testing"
+      ],
+      "not_on_label": [
+        "54",
+        "acute kidney injury",
+        "advantages",
+        "adverse effects",
+        "aki",
+        "allergic contact dermatitis",
+        "amino acid ester prodrug of acyclovir",
+        "as efficacious",
+        "every 8 hours",
+        "improved bioavailability",
+        "intravenous administration",
+        "length of the episode",
+        "plasma auc",
+        "positive reactions"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "oxacillin",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "adverse effects",
+        "neutropenia",
+        "elevation of liver enzymes",
+        "adverse reaction"
+      ],
+      "answer": "Side effects reported for oxacillin:\n- adverse effects: 1 paper(s) (PMID: 7172968)\n- neutropenia: 1 paper(s) (PMID: 7172968)\n- elevation of liver enzymes: 1 paper(s) (PMID: 7172968)\n- adverse reaction: 1 paper(s) (PMID: 7172968)",
+      "on_label": [
+        "neutropenia"
+      ],
+      "not_on_label": [
+        "adverse effects",
+        "adverse reaction",
+        "elevation of liver enzymes"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "alfuzosin",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "lower urinary tract symptoms",
+        "benign prostatic hyperplasia",
+        "improved lower urinary tract symptoms",
+        "improved lower urinary tract symptoms assessed by the international prostate symptom score",
+        "increased the peak urinary flow",
+        "improvement",
+        "improves lower urinary tract symptoms",
+        "generally well tolerated",
+        "hypotensive",
+        "adverse events",
+        "hepatotoxicity",
+        "severe acute mixed hepatitis"
+      ],
+      "answer": "Side effects reported for alfuzosin:\n- lower urinary tract symptoms: 1 paper(s) (PMID: 16230138)\n- benign prostatic hyperplasia: 1 paper(s) (PMID: 16230138)\n- improved lower urinary tract symptoms: 1 paper(s) (PMID: 16230138)\n- improved lower urinary tract symptoms assessed by the international prostate symptom score: 1 paper(s) (PMID: 16230138)\n- increased the peak urinary flow: 1 paper(s) (PMID: 16230138)\n- improvement: 1 paper(s) (PMID: 16230138)\n- improves lower urinary tract symptoms: 1 paper(s) (PMID: 16230138)\n- generally well tolerated: 1 paper(s) (PMID: 16230138)\n- hypotensive: 1 paper(s) (PMID: 11950378)\n- adverse events: 1 paper(s) (PMID: 41876378)\n- hepatotoxicity: 1 paper(s) (PMID: 10771467)\n- severe acute mixed hepatitis: 1 paper(s) (PMID: 10771467)",
+      "on_label": [],
+      "not_on_label": [
+        "adverse events",
+        "benign prostatic hyperplasia",
+        "generally well tolerated",
+        "hepatotoxicity",
+        "hypotensive",
+        "improved lower urinary tract symptoms",
+        "improved lower urinary tract symptoms assessed by the international prostate symptom score",
+        "improvement",
+        "improves lower urinary tract symptoms",
+        "increased the peak urinary flow",
+        "lower urinary tract symptoms",
+        "severe acute mixed hepatitis"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "dalbavancin",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "favourable safety profile"
+      ],
+      "answer": "Side effects reported for dalbavancin:\n- favourable safety profile: 1 paper(s) (PMID: 39325353)",
+      "on_label": [],
+      "not_on_label": [
+        "favourable safety profile"
+      ]
+    },
+    {
+      "system": "script",
+      "drug": "montelukast",
+      "run": 1,
+      "gemini_calls": 0,
+      "papers_read": 5,
+      "effects": [
+        "neuropsychiatric adverse effects",
+        "neuropsychiatric adverse events",
+        "neuropsychiatric events",
+        "psychiatric adverse effects",
+        "hospital contacts with a neuropsychiatric diagnosis",
+        "use of neuropsychiatric medicine including antidepressants, antipsychotics, anxiolytics, lithium, and medication used for attention-deficit/hyperactivity disorder",
+        "use of neuropsychiatric medicine",
+        "neuropsychiatric medicine",
+        "hospital treatment",
+        "such adverse effects",
+        "mental health adverse effects",
+        "suicide-related events",
+        "anxiety",
+        "sleeping disorders",
+        "suicide- and depression-related events",
+        "improved the symptoms of allergic rhinitis"
+      ],
+      "answer": "Side effects reported for montelukast:\n- neuropsychiatric adverse effects: 2 paper(s) (PMID: 36948487, 28818877)\n- neuropsychiatric adverse events: 2 paper(s) (PMID: 36948487, 39836401)\n- neuropsychiatric events: 2 paper(s) (PMID: 36948487, 37758273)\n- psychiatric adverse effects: 1 paper(s) (PMID: 36948487)\n- hospital contacts with a neuropsychiatric diagnosis: 1 paper(s) (PMID: 36948487)\n- use of neuropsychiatric medicine including antidepressants, antipsychotics, anxiolytics, lithium, and medication used for attention-deficit/hyperactivity disorder: 1 paper(s) (PMID: 36948487)\n- use of neuropsychiatric medicine: 1 paper(s) (PMID: 36948487)\n- neuropsychiatric medicine: 1 paper(s) (PMID: 36948487)\n- hospital treatment: 1 paper(s) (PMID: 36948487)\n- such adverse effects: 1 paper(s) (PMID: 36948487)\n- mental health adverse effects: 1 paper(s) (PMID: 37758273)\n- suicide-related events: 1 paper(s) (PMID: 37758273)\n- anxiety: 1 paper(s) (PMID: 37758273)\n- sleeping disorders: 1 paper(s) (PMID: 37758273)\n- suicide- and depression-related events: 1 paper(s) (PMID: 37758273)\n- improved the symptoms of allergic rhinitis: 1 paper(s) (PMID: 39394937)",
+      "on_label": [
+        "neuropsychiatric events"
+      ],
+      "not_on_label": [
+        "anxiety",
+        "hospital contacts with a neuropsychiatric diagnosis",
+        "hospital treatment",
+        "improved the symptoms of allergic rhinitis",
+        "mental health adverse effects",
+        "neuropsychiatric adverse effects",
+        "neuropsychiatric adverse events",
+        "neuropsychiatric medicine",
+        "psychiatric adverse effects",
+        "sleeping disorders",
+        "such adverse effects",
+        "suicide- and depression-related events",
+        "suicide-related events",
+        "use of neuropsychiatric medicine",
+        "use of neuropsychiatric medicine including antidepressants, antipsychotics, anxiolytics, lithium, and medication used for attention-deficit/hyperactivity disorder"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "deferoxamine",
+      "run": 1,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Ototoxicity",
+        "Local skin reactions",
+        "Cataracts",
+        "Growth impairment",
+        "Increased susceptibility to infectious organisms"
+      ],
+      "answer": "Based on the medical literature, the following side effects are reported for deferoxamine:\n\n* Ototoxicity (PMID: 1742962, 43156240)\n* Local skin reactions (PMID: 1742962)\n* Cataracts (PMID: 1742962)\n* Growth impairment (PMID: 1742962)\n* Increased susceptibility to infectious organisms (PMID: 1742962)\n\nIf you or someone you know is experiencing symptoms or has questions about these side effects, please consult a doctor or pharmacist.",
+      "searches": [
+        "deferoxamine side effects adverse reactions"
+      ],
+      "on_label": [
+        "cataracts"
+      ],
+      "not_on_label": [
+        "growth impairment",
+        "increased susceptibility to infectious organisms",
+        "local skin reactions",
+        "ototoxicity"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "deferoxamine",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 2,
+      "effects": [
+        "Ototoxicity",
+        "Local skin reactions",
+        "Cataracts",
+        "Growth impairment",
+        "Increased susceptibility to infectious organisms"
+      ],
+      "answer": "Based on the available scientific literature, the following side effects are reported for deferoxamine:\n\n* Ototoxicity (PMID: 1742962, 43156240)\n* Local skin reactions (PMID: 1742962)\n* Cataracts (PMID: 1742962)\n* Growth impairment (PMID: 1742962)\n* Increased susceptibility to infectious organisms (PMID: 1742962)\n\nIf you or someone you know is experiencing unusual symptoms or adverse reactions from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "deferoxamine side effects adverse reactions"
+      ],
+      "on_label": [
+        "cataracts"
+      ],
+      "not_on_label": [
+        "growth impairment",
+        "increased susceptibility to infectious organisms",
+        "local skin reactions",
+        "ototoxicity"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "deferoxamine",
+      "run": 3,
+      "gemini_calls": 5,
+      "papers_read": 3,
+      "effects": [
+        "Pain",
+        "swelling"
+      ],
+      "answer": "Based on clinical studies of deferoxamine, the reported side effects include:\n\n* Pain and swelling (local adverse reactions at the site of infusion) [PMID: 23963793]\n\nIf you have questions about managing these symptoms or are considering treatment options, please consult your doctor or pharmacist.",
+      "searches": [
+        "deferoxamine side effects adverse events",
+        "deferoxamine adverse reactions side effects trials"
+      ],
+      "on_label": [
+        "pain",
+        "swelling"
+      ],
+      "not_on_label": []
+    },
+    {
+      "system": "agent",
+      "drug": "rivastigmine",
+      "run": 1,
+      "gemini_calls": 6,
+      "papers_read": 5,
+      "effects": [
+        "Nausea",
+        "vomiting",
+        "diarrhea",
+        "anorexia",
+        "abdominal pain",
+        "Dizziness",
+        "headache",
+        "Syncope",
+        "Contact dermatitis and other cutaneous adverse events associated with transdermal application",
+        "Acute dystonia"
+      ],
+      "answer": "Based on the provided evidence, the side effects reported for rivastigmine include:\n\n* **Gastrointestinal effects:** Nausea, vomiting, diarrhea, anorexia, and abdominal pain (PMIDs: 11034705).\n* **Nervous system effects:** Dizziness and headache (PMIDs: 11034705).\n* **Other systemic events:** Syncope (PMIDs: 11034705).\n* **Cutaneous (skin) reactions:** Contact dermatitis and other cutaneous adverse events associated with transdermal application (PMIDs: 21623641).\n* **Movement-related symptoms:** Acute dystonia (PMIDs: 18029952).\n\nIf you or someone you know is experiencing side effects from this medication, please consult a doctor or a pharmacist for advice.",
+      "searches": [
+        "rivastigmine side effects adverse events",
+        "rivastigmine adverse events side effects nausea vomiting diarrhea anorexia dizziness headache syncope abdominal pain contact dermatitis",
+        "rivastigmine adverse events nausea vomiting diarrhea headache dizziness"
+      ],
+      "on_label": [
+        "abdominal pain",
+        "anorexia",
+        "diarrhea",
+        "dizziness",
+        "headache",
+        "nausea",
+        "syncope",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "acute dystonia",
+        "contact dermatitis and other cutaneous adverse events associated with transdermal application"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "rivastigmine",
+      "run": 2,
+      "gemini_calls": 5,
+      "papers_read": 11,
+      "effects": [
+        "nausea",
+        "vomiting",
+        "Cutaneous adverse events",
+        "Dystonia / acute dystonia"
+      ],
+      "answer": "Based on the scientific literature, the following side effects have been reported for rivastigmine:\n\n* Gastrointestinal adverse effects, including **nausea** and **vomiting** (PMID: 21623641)\n* Cutaneous adverse events (PMID: 21623641)\n* Dystonia / acute dystonia (PMID: 18029952)\n* Parkinsonian symptoms, mainly **tremor** (PMID: 16953649)\n\nIf you or someone you know is experiencing unusual or concerning symptoms while taking rivastigmine, please consult a doctor or a pharmacist for guidance.",
+      "searches": [
+        "rivastigmine side effects adverse events"
+      ],
+      "on_label": [
+        "nausea",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "cutaneous adverse events",
+        "dystonia / acute dystonia"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "rivastigmine",
+      "run": 3,
+      "gemini_calls": 4,
+      "papers_read": 10,
+      "effects": [
+        "Nausea and vomiting",
+        "Parkinsonian symptoms, mainly tremor",
+        "Cutaneous adverse events/contact reactions",
+        "Increased risk of experiencing adverse events and trial withdrawals"
+      ],
+      "answer": "Based on the medical literature, reported adverse events and side effects associated with rivastigmine include:\n\n* **Gastrointestinal effects:** Nausea and vomiting (particularly with oral formulations) (PMID: 21623641).\n* **Neurological and movement-related effects:** Parkinsonian symptoms, mainly tremor (PMID: 16953649).\n* **Skin and subcutaneous tissue reactions:** Cutaneous adverse events/contact reactions associated with transdermal patches (PMID: 21623641).\n* **General and systemic effects:** Increased risk of experiencing adverse events and trial withdrawals (PMIDs: 25858345, 26393402), which are predominantly cholinergic in nature and generally mild to moderate in intensity (PMID: 16953649). \n\nIf you or someone you know is experiencing bothersome side effects from rivastigmine, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "rivastigmine side effects adverse events"
+      ],
+      "on_label": [
+        "nausea and vomiting"
+      ],
+      "not_on_label": [
+        "cutaneous adverse events/contact reactions",
+        "increased risk of experiencing adverse events and trial withdrawals",
+        "parkinsonian symptoms, mainly tremor"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "sorafenib",
+      "run": 1,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Fatigue",
+        "Hand-foot skin reaction",
+        "Diarrhea",
+        "Diarrhoea",
+        "Rash",
+        "Hypertension",
+        "Abnormal hepatic function"
+      ],
+      "answer": "Based on the published literature, the reported side effects associated with sorafenib include:\n\n* **Fatigue** (PMID: 19095497, 26361969, 30575484)\n* **Hand-foot skin reaction** (also referred to as palmar-plantar erythrodysaesthesia syndrome) (PMID: 19095497, 26361969, 34143971)\n* **Diarrhea** / **Diarrhoea** (PMID: 19095497, 26361969, 30575484)\n* **Rash** (PMID: 30575484)\n* **Hypertension** (PMID: 30575484)\n* **Abnormal hepatic function** (PMID: 26361969)\n\nIf you or someone you know is experiencing bothersome symptoms or side effects from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "sorafenib side effects adverse events"
+      ],
+      "on_label": [
+        "diarrhea",
+        "fatigue",
+        "hand-foot skin reaction",
+        "hypertension",
+        "rash"
+      ],
+      "not_on_label": [
+        "abnormal hepatic function",
+        "diarrhoea"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "sorafenib",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Fatigue",
+        "Hand-foot skin reaction",
+        "Diarrhea",
+        "Rash",
+        "Hypertension",
+        "Palmar-plantar erythrodysaesthesia syndrome",
+        "Abnormal hepatic function"
+      ],
+      "answer": "Reported side effects for sorafenib include:\n\n* **Fatigue** (PMID: 19095497, 26361969, 30575484)\n* **Hand-foot skin reaction** (also referred to as hand-foot syndrome) (PMID: 19095497, 26361969)\n* **Diarrhea** (PMID: 19095497, 26361969, 30575484)\n* **Rash** (PMID: 30575484)\n* **Hypertension** (PMID: 30575484)\n* **Palmar-plantar erythrodysaesthesia syndrome** (PMID: 34143971)\n* **Abnormal hepatic function** (PMID: 26361969)\n\nPlease consult a doctor or pharmacist for medical advice regarding any medication questions or side effects.",
+      "searches": [
+        "sorafenib side effects adverse events"
+      ],
+      "on_label": [
+        "diarrhea",
+        "fatigue",
+        "hand-foot skin reaction",
+        "hypertension",
+        "rash"
+      ],
+      "not_on_label": [
+        "abnormal hepatic function",
+        "palmar-plantar erythrodysaesthesia syndrome"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "sorafenib",
+      "run": 3,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Fatigue",
+        "Rash",
+        "Hypertension",
+        "Diarrhea / Diarrhoea",
+        "Palmar-plantar erythrodysaesthesia syndrome",
+        "Hand-foot skin reaction"
+      ],
+      "answer": "Based on the literature, reported adverse events and side effects associated with sorafenib include:\n\n* Fatigue (PMID: 30575484, 19095497)\n* Rash (PMID: 30575484)\n* Hypertension (PMID: 30575484)\n* Diarrhea / Diarrhoea (PMID: 30575484, 19095497)\n* Palmar-plantar erythrodysaesthesia syndrome (PMID: 34143971)\n* Hand-foot skin reaction (PMID: 19095497)\n\nIf you or someone you know is experiencing symptoms or side effects from a medication, please consult a doctor or a pharmacist for guidance.",
+      "searches": [
+        "sorafenib side effects adverse events"
+      ],
+      "on_label": [
+        "fatigue",
+        "hand-foot skin reaction",
+        "hypertension",
+        "rash"
+      ],
+      "not_on_label": [
+        "diarrhea / diarrhoea",
+        "palmar-plantar erythrodysaesthesia syndrome"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "spironolactone",
+      "run": 1,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Increased serum creatinine levels",
+        "Hyperkalemia",
+        "Headaches",
+        "Decrease in the estimated glomerular filtration rate",
+        "Increase in adverse events"
+      ],
+      "answer": "Based on the clinical literature, the following side effects and adverse events are reported for spironolactone:\n\n* Increased serum creatinine levels (PMID: 24716680)\n* Hyperkalemia (PMID: 24716680, PMID: 39349629)\n* Headaches (PMID: 37192767)\n* Decrease in the estimated glomerular filtration rate (PMID: 39349629)\n* Increase in adverse events (PMID: 40106397)\n\nIf you have any questions or concerns about side effects, please consult a doctor or pharmacist.",
+      "searches": [
+        "spironolactone side effects adverse events"
+      ],
+      "on_label": [
+        "hyperkalemia"
+      ],
+      "not_on_label": [
+        "decrease in the estimated glomerular filtration rate",
+        "headaches",
+        "increase in adverse events",
+        "increased serum creatinine levels"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "spironolactone",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Increased serum creatinine levels",
+        "Hyperkalemia",
+        "Headaches",
+        "Decrease in the estimated glomerular filtration rate"
+      ],
+      "answer": "Based on the provided literature, the reported side effects and adverse events associated with spironolactone include:\n\n* Increased serum creatinine levels (PMID: 24716680)\n* Hyperkalemia (PMID: 24716680, PMID: 39349629)\n* Headaches (PMID: 37192767)\n* Decrease in the estimated glomerular filtration rate (PMID: 39349629)\n\nPlease consult your doctor or pharmacist if you have any questions or concerns regarding medications and their potential side effects.",
+      "searches": [
+        "spironolactone side effects adverse events"
+      ],
+      "on_label": [
+        "hyperkalemia"
+      ],
+      "not_on_label": [
+        "decrease in the estimated glomerular filtration rate",
+        "headaches",
+        "increased serum creatinine levels"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "spironolactone",
+      "run": 3,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Increased serum creatinine levels",
+        "Hyperkalemia",
+        "Headaches",
+        "Decrease in the estimated glomerular filtration rate"
+      ],
+      "answer": "Based on the provided literature, the reported side effects and adverse events associated with spironolactone include:\n\n* **Increased serum creatinine levels** (PMID: 24716680)\n* **Hyperkalemia** (PMID: 24716680, PMID: 39349629)\n* **Headaches** (PMID: 37192767)\n* **Decrease in the estimated glomerular filtration rate** (PMID: 39349629)\n\nIf you or someone you know is experiencing bothersome side effects from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "spironolactone side effects adverse events"
+      ],
+      "on_label": [
+        "hyperkalemia"
+      ],
+      "not_on_label": [
+        "decrease in the estimated glomerular filtration rate",
+        "headaches",
+        "increased serum creatinine levels"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "metformin",
+      "run": 1,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Diarrhea",
+        "Nausea",
+        "Abdominal pain",
+        "Bloating",
+        "Vomiting",
+        "Constipation",
+        "Flatulence",
+        "Indigestion / stomach discomfort / indigestion and stomach upset"
+      ],
+      "answer": "Based on the scientific literature, reported side effects and adverse events associated with metformin include:\n\n* **Diarrhea** (PMIDs: 36187122, 39350158, 9428832, 27987248)\n* **Nausea** (PMIDs: 36187122, 27987248)\n* **Abdominal pain** (PMIDs: 36187122, 39350158)\n* **Bloating** (PMIDs: 36187122, 39350158)\n* **Vomiting** (PMIDs: 39350158, 27987248)\n* **Constipation** (PMID: 39350158)\n* **Flatulence** (PMID: 27987248)\n* **Indigestion / stomach discomfort / indigestion and stomach upset** (PMIDs: 27987248, 41205146)\n\nIf you have questions about managing these symptoms or are considering adjustments to your medication, please consult a doctor or pharmacist.",
+      "searches": [
+        "metformin side effects adverse events"
+      ],
+      "on_label": [
+        "abdominal pain",
+        "constipation",
+        "diarrhea",
+        "flatulence",
+        "nausea",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "bloating",
+        "indigestion / stomach discomfort / indigestion and stomach upset"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "metformin",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Diarrhea",
+        "Nausea",
+        "Abdominal pain",
+        "Flatulence",
+        "Indigestion",
+        "Vomiting",
+        "Abdominal discomfort",
+        "Indigestion/stomach upset",
+        "Bloating",
+        "Vitamin B12 deficiency"
+      ],
+      "answer": "Based on published medical literature, the side effects reported for metformin include:\n\n* **Gastrointestinal symptoms and digestive disturbances:**\n  * Diarrhea (PMID: 36187122, 27987248, 9428832)\n  * Nausea (PMID: 36187122, 27987248)\n  * Abdominal pain (PMID: 36187122)\n  * Flatulence (PMID: 27987248)\n  * Indigestion (PMID: 27987248)\n  * Vomiting (PMID: 27987248)\n  * Abdominal discomfort (PMID: 27987248)\n  * Indigestion/stomach upset (PMID: 41205146)\n  * Bloating (PMID: 36187122)\n\n* **Other side effects:**\n  * Vitamin B12 deficiency (PMID: 35491956)\n\nIf you or someone you know is experiencing bothersome symptoms or has questions about managing side effects, please consult a doctor or a pharmacist.",
+      "searches": [
+        "metformin side effects adverse events"
+      ],
+      "on_label": [
+        "abdominal discomfort",
+        "abdominal pain",
+        "diarrhea",
+        "flatulence",
+        "indigestion",
+        "nausea",
+        "vitamin b12 deficiency",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "bloating",
+        "indigestion/stomach upset"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "metformin",
+      "run": 3,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Diarrhea",
+        "Bloating",
+        "Abdominal pain",
+        "Nausea",
+        "Flatulence",
+        "Indigestion",
+        "Vomiting",
+        "Abdominal discomfort",
+        "Digestive disturbances",
+        "Stomach upset",
+        "Headache",
+        "Constipation"
+      ],
+      "answer": "Reported side effects for metformin include:\n\n* Diarrhea (PMIDs: 36187122, 39350158, 9428832)\n* Bloating (PMIDs: 36187122, 39350158)\n* Abdominal pain (PMIDs: 36187122, 39350158)\n* Nausea (PMIDs: 27987248, 36187122)\n* Flatulence (PMID: 27987248)\n* Indigestion (PMIDs: 27987248, 41205146)\n* Vomiting (PMIDs: 27987248, 39350158)\n* Abdominal discomfort (PMID: 27987248)\n* Digestive disturbances (PMID: 9428832)\n* Stomach upset (PMID: 41205146)\n* Headache (PMID: 41205146)\n* Constipation (PMID: 39350158)\n\nIf you are experiencing any of these symptoms or have questions about your medication, please consult a doctor or pharmacist.",
+      "searches": [
+        "metformin side effects adverse events"
+      ],
+      "on_label": [
+        "abdominal discomfort",
+        "abdominal pain",
+        "constipation",
+        "diarrhea",
+        "flatulence",
+        "headache",
+        "indigestion",
+        "nausea",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "bloating",
+        "digestive disturbances",
+        "stomach upset"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "acyclovir",
+      "run": 1,
+      "gemini_calls": 4,
+      "papers_read": 5,
+      "effects": [
+        "treatment failure",
+        "worsening or no improvement of keratitis",
+        "other trial-defined adverse events"
+      ],
+      "answer": "Based on clinical trials and studies in PubMed, reported effects or outcomes associated with acyclovir include:\n\n* Reduced risk of cytomegalovirus (CMV) infection (PMID: 9116609)\n* Reduced mortality rate (PMID: 9116609)\n* Increased good or excellent, medical practitioner-rated rash improvement (PMID: 31684696)\n* Increased itch resolution and reduction in itch score when added to standard care (PMID: 31684696)\n\n*(Note: In some individual trial contexts, outcomes such as itch resolution have also been observed to be higher with placebo compared to acyclovir [PMID: 31684696]. Additionally, studies evaluating acyclovir for herpes simplex stromal keratitis have reported treatment failure, worsening or no improvement of keratitis, and other trial-defined adverse events [PMID: 7997323].)*\n\nIf you or someone you know is experiencing bothersome symptoms or potential side effects from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "acyclovir side effects adverse events",
+        "\"acyclovir\" \"adverse events\" OR \"side effects\" OR \"toxicity\" OR \"toxicities\""
+      ],
+      "on_label": [],
+      "not_on_label": [
+        "other trial-defined adverse events",
+        "treatment failure",
+        "worsening or no improvement of keratitis"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "acyclovir",
+      "run": 2,
+      "gemini_calls": 4,
+      "papers_read": 7,
+      "effects": [],
+      "answer": "Based on the reviewed PubMed literature, there is not enough evidence to report specific adverse side effects directly caused by acyclovir. \n\nIf you have questions about side effects or are experiencing any symptoms, please consult a doctor or a pharmacist.",
+      "searches": [
+        "acyclovir side effects adverse events"
+      ],
+      "on_label": [],
+      "not_on_label": []
+    },
+    {
+      "system": "agent",
+      "drug": "acyclovir",
+      "run": 3,
+      "gemini_calls": 4,
+      "papers_read": 7,
+      "effects": [],
+      "answer": "There is not enough evidence reported in the reviewed PubMed literature to establish specific side effects caused by acyclovir. \n\nIf you have questions about side effects or are considering taking acyclovir, please consult a doctor or pharmacist.",
+      "searches": [
+        "acyclovir side effects adverse events"
+      ],
+      "on_label": [],
+      "not_on_label": []
+    },
+    {
+      "system": "agent",
+      "drug": "oxacillin",
+      "run": 1,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Neutropenia",
+        "Hypokalemia",
+        "Acute kidney injury",
+        "Elevation of liver enzymes",
+        "Rash",
+        "Phlebitis",
+        "Tissue necrosis"
+      ],
+      "answer": "Based on clinical studies and reports, the side effects reported for oxacillin include:\n\n* **Neutropenia** (or a significant decline in the absolute neutrophil count) (PMID: 39659857, PMID: 7172968)\n* **Hypokalemia** (PMID: 39659857)\n* **Acute kidney injury** / nephrotoxicity (PMID: 39659857)\n* **Elevation of liver enzymes** (PMID: 7172968)\n* **Rash** (PMID: 9161625)\n* **Phlebitis** (PMID: 9161625)\n* **Tissue necrosis** / tissue damage following extravasation (PMID: 10534219)\n\nIf you or someone you know is experiencing unusual symptoms or adverse reactions while taking oxacillin, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "oxacillin side effects adverse reactions"
+      ],
+      "on_label": [
+        "neutropenia",
+        "rash"
+      ],
+      "not_on_label": [
+        "acute kidney injury",
+        "elevation of liver enzymes",
+        "hypokalemia",
+        "phlebitis",
+        "tissue necrosis"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "oxacillin",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Neutropenia",
+        "Hypokalemia",
+        "Acute kidney injury (AKI)",
+        "Rash",
+        "Phlebitis",
+        "Elevation of liver enzymes"
+      ],
+      "answer": "Based on the provided literature, the side effects reported for oxacillin include:\n\n* **Neutropenia** (PMID: 39659857, PMID: 7172968)\n* **Hypokalemia** (PMID: 39659857)\n* **Acute kidney injury (AKI)** (PMID: 39659857)\n* **Rash** (PMID: 9161625)\n* **Phlebitis** (PMID: 9161625)\n* **Elevation of liver enzymes** (PMID: 7172968)\n\nIf you or someone you know is experiencing concerning symptoms or side effects from a medication, please consult a doctor or a pharmacist for guidance.",
+      "searches": [
+        "oxacillin side effects adverse reactions"
+      ],
+      "on_label": [
+        "neutropenia",
+        "rash"
+      ],
+      "not_on_label": [
+        "acute kidney injury (aki",
+        "elevation of liver enzymes",
+        "hypokalemia",
+        "phlebitis"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "oxacillin",
+      "run": 3,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Neutropenia",
+        "Elevation of liver enzymes",
+        "DRESS syndrome",
+        "Granulocytopenia",
+        "Rising creatinine level",
+        "Eosinophiluria",
+        "Interstitial nephritis",
+        "Hypokalemia"
+      ],
+      "answer": "Based on the published literature, reported side effects and adverse reactions associated with oxacillin include:\n\n* Neutropenia (PMID: 7172968)\n* Elevation of liver enzymes (PMID: 7172968)\n* DRESS syndrome (PMID: 29129411)\n* Granulocytopenia (PMID: 105544)\n* Rising creatinine level (PMID: 7436655)\n* Eosinophiluria (PMID: 7436655)\n* Interstitial nephritis (PMID: 7436655)\n* Hypokalemia (PMID: 3215112)\n\nIf you or someone you know is experiencing unusual symptoms or side effects from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "oxacillin side effects adverse effects"
+      ],
+      "on_label": [
+        "interstitial nephritis",
+        "neutropenia"
+      ],
+      "not_on_label": [
+        "dress syndrome",
+        "elevation of liver enzymes",
+        "eosinophiluria",
+        "granulocytopenia",
+        "hypokalemia",
+        "rising creatinine level"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "alfuzosin",
+      "run": 1,
+      "gemini_calls": 6,
+      "papers_read": 9,
+      "effects": [
+        "Dementia",
+        "Severe acute mixed hepatitis (cholestatic and hepatocellular)",
+        "hepatotoxicity",
+        "Dermatomyositis"
+      ],
+      "answer": "Based on published medical literature, reported side effects and adverse events associated with alfuzosin include:\n\n* **Dementia** (PMID: 39673546)\n* **Severe acute mixed hepatitis (cholestatic and hepatocellular)** and **hepatotoxicity** (PMID: 10771467)\n* **Dermatomyositis** (PMID: 9825757)\n\nIf you have questions about managing medications or side effects, please consult a doctor or pharmacist.",
+      "searches": [
+        "alfuzosin side effects adverse reactions",
+        "alfuzosin adverse effects OR side effects OR toxicity"
+      ],
+      "on_label": [],
+      "not_on_label": [
+        "dementia",
+        "dermatomyositis",
+        "hepatotoxicity",
+        "severe acute mixed hepatitis (cholestatic and hepatocellular"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "alfuzosin",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Dizziness",
+        "Hypotension",
+        "Orthostatic hypotension",
+        "Syncope",
+        "Headache",
+        "Fatigue",
+        "Upper respiratory tract infection",
+        "Hepatotoxicity",
+        "Severe acute mixed hepatitis"
+      ],
+      "answer": "Based on the medical literature, reported side effects and adverse events associated with alfuzosin include:\n\n* **Dizziness** (PMID: 15555475, 17717526, 19201696)\n* **Hypotension** (PMID: 15555475)\n* **Orthostatic hypotension** (PMID: 19201696)\n* **Syncope** (PMID: 15555475)\n* **Headache** (PMID: 15555475)\n* **Fatigue** (PMID: 15555475)\n* **Upper respiratory tract infection** (PMID: 15555475)\n* **Hepatotoxicity** / **Severe acute mixed hepatitis** (cholestatic and hepatocellular) (PMID: 10771467)\n\n*Note: If you or someone you know is taking alfuzosin and experiencing concerning symptoms, please consult a doctor or pharmacist.*",
+      "searches": [
+        "alfuzosin side effects adverse events"
+      ],
+      "on_label": [
+        "dizziness",
+        "fatigue",
+        "headache",
+        "hypotension",
+        "orthostatic hypotension",
+        "syncope",
+        "upper respiratory tract infection"
+      ],
+      "not_on_label": [
+        "hepatotoxicity",
+        "severe acute mixed hepatitis"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "alfuzosin",
+      "run": 3,
+      "gemini_calls": 3,
+      "papers_read": 4,
+      "effects": [
+        "Dizziness",
+        "Upper respiratory tract infection",
+        "Headache",
+        "Fatigue",
+        "Hypotension",
+        "Syncope",
+        "Severe acute mixed hepatitis (cholestatic and hepatocellular) / hepatotoxicity",
+        "Orthostatic hypotension"
+      ],
+      "answer": "Based on clinical studies and reports, side effects reported for alfuzosin include:\n\n* **Dizziness** (PMID: 15555475, 17717526, 19201696)\n* **Upper respiratory tract infection** (PMID: 15555475)\n* **Headache** (PMID: 15555475)\n* **Fatigue** (PMID: 15555475)\n* **Hypotension** (PMID: 15555475)\n* **Syncope** (PMID: 15555475)\n* **Severe acute mixed hepatitis (cholestatic and hepatocellular) / hepatotoxicity** (PMID: 10771467)\n* **Orthostatic hypotension** (PMID: 19201696)\n\nIf you have questions about managing these symptoms or are experiencing bothersome side effects, please consult a doctor or pharmacist for advice.",
+      "searches": [
+        "alfuzosin side effects adverse events"
+      ],
+      "on_label": [
+        "dizziness",
+        "fatigue",
+        "headache",
+        "hypotension",
+        "orthostatic hypotension",
+        "syncope",
+        "upper respiratory tract infection"
+      ],
+      "not_on_label": [
+        "severe acute mixed hepatitis (cholestatic and hepatocellular) / hepatotoxicity"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "dalbavancin",
+      "run": 1,
+      "gemini_calls": 6,
+      "papers_read": 10,
+      "effects": [
+        "Pyrexia",
+        "Headache",
+        "Nausea",
+        "Diarrhea",
+        "Constipation",
+        "Vomiting",
+        "Rash",
+        "Urinary tract infection",
+        "Pruritus",
+        "Insomnia"
+      ],
+      "answer": "Based on the published literature, the side effects and adverse events reported for dalbavancin include:\n\n* **Pyrexia** [18359966]\n* **Headache** [18359966, 26715497]\n* **Nausea** [18359966, 26715497]\n* **Diarrhea** [26715497, 39921173]\n* **Constipation** [26715497]\n* **Vomiting** [26715497]\n* **Rash** [26715497]\n* **Urinary tract infection** [26715497]\n* **Pruritus** [26715497]\n* **Insomnia** [26715497]\n\nIf you have questions about these side effects or your medication, please consult a doctor or pharmacist.",
+      "searches": [
+        "dalbavancin side effects adverse events"
+      ],
+      "on_label": [
+        "diarrhea",
+        "headache",
+        "nausea",
+        "pruritus",
+        "pyrexia",
+        "rash",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "constipation",
+        "insomnia",
+        "urinary tract infection"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "dalbavancin",
+      "run": 2,
+      "gemini_calls": 6,
+      "papers_read": 8,
+      "effects": [
+        "Pyrexia",
+        "headache",
+        "nausea",
+        "Nausea",
+        "headache",
+        "diarrhea",
+        "constipation",
+        "vomiting",
+        "rash",
+        "urinary tract infection",
+        "pruritus",
+        "insomnia"
+      ],
+      "answer": "Based on the available published literature, reported adverse events and side effects associated with dalbavancin include:\n\n* Pyrexia, headache, and nausea (PMID: 18359966)\n* Nausea, headache, diarrhea, constipation, vomiting, rash, urinary tract infection, pruritus, and insomnia (PMID: 26715497)\n\nFor questions regarding specific symptoms or managing medication side effects, please consult a doctor or a pharmacist.",
+      "searches": [
+        "dalbavancin side effects adverse events"
+      ],
+      "on_label": [
+        "diarrhea",
+        "headache",
+        "nausea",
+        "pruritus",
+        "pyrexia",
+        "rash",
+        "vomiting"
+      ],
+      "not_on_label": [
+        "constipation",
+        "insomnia",
+        "urinary tract infection"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "dalbavancin",
+      "run": 3,
+      "gemini_calls": 8,
+      "papers_read": 7,
+      "effects": [
+        "Nausea",
+        "Diarrhea",
+        "Constipation"
+      ],
+      "answer": "Reported side effects associated with dalbavancin include:\n\n* Nausea (PMID: 20426497)\n* Diarrhea (PMID: 20426497)\n* Constipation (PMID: 20426497)\n\nFor guidance on managing medicine side effects or determining appropriate dosages, please consult a doctor or a pharmacist.",
+      "searches": [
+        "dalbavancin side effects adverse events",
+        "dalbavancin adverse drug reactions nausea headache diarrhea constipation vomiting rash urinary tract infection pruritus insomnia acute tubular necrosis pyrexia",
+        "dalbavancin adverse reactions"
+      ],
+      "on_label": [
+        "diarrhea",
+        "nausea"
+      ],
+      "not_on_label": [
+        "constipation"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "montelukast",
+      "run": 1,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Headache",
+        "Neuropsychiatric and psychiatric adverse events/effects",
+        "sleep-related disorders",
+        "anxiety",
+        "depression",
+        "agitation",
+        "behavioral changes",
+        "Use of neuropsychiatric medications",
+        "antidepressants",
+        "antipsychotics",
+        "anxiolytics",
+        "ADHD medications",
+        "hospital treatment or contacts related to neuropsychiatric diagnoses"
+      ],
+      "answer": "Based on published medical literature, reported side effects and adverse events associated with montelukast include:\n\n* **Headache** (PMID: 9711449)\n* **Neuropsychiatric and psychiatric adverse events/effects**, which may include sleep-related disorders, anxiety, depression, agitation, and behavioral changes (PMID: 39836401, PMID: 36948487)\n* **Use of neuropsychiatric medications** such as antidepressants, antipsychotics, anxiolytics, and ADHD medications, as well as hospital treatment or contacts related to neuropsychiatric diagnoses (PMID: 36948487)\n\nIf you or someone you know is experiencing bothersome symptoms or side effects from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "montelukast side effects adverse events"
+      ],
+      "on_label": [
+        "agitation",
+        "depression",
+        "headache"
+      ],
+      "not_on_label": [
+        "adhd medications",
+        "antidepressants",
+        "antipsychotics",
+        "anxiety",
+        "anxiolytics",
+        "behavioral changes",
+        "hospital treatment or contacts related to neuropsychiatric diagnoses",
+        "neuropsychiatric and psychiatric adverse events/effects",
+        "sleep-related disorders",
+        "use of neuropsychiatric medications"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "montelukast",
+      "run": 2,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Headache",
+        "Neuropsychiatric adverse events / effects",
+        "Use of neuropsychiatric medicine",
+        "Hospital contacts with a neuropsychiatric diagnosis"
+      ],
+      "answer": "Based on the provided literature, reported side effects and adverse events associated with montelukast include:\n\n* **Headache** (PMID: 9711449)\n* **Neuropsychiatric adverse events / effects** (PMID: 36948487, PMID: 39836401)\n* **Use of neuropsychiatric medicine** (such as antidepressants, antipsychotics, anxiolytics, lithium, and medications for attention-deficit/hyperactivity disorder) (PMID: 36948487)\n* **Hospital contacts with a neuropsychiatric diagnosis** (PMID: 36948487)\n\nIf you or someone you know has experienced any concerning side effects from medications, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "montelukast side effects adverse events"
+      ],
+      "on_label": [
+        "headache"
+      ],
+      "not_on_label": [
+        "hospital contacts with a neuropsychiatric diagnosis",
+        "neuropsychiatric adverse events / effects",
+        "use of neuropsychiatric medicine"
+      ]
+    },
+    {
+      "system": "agent",
+      "drug": "montelukast",
+      "run": 3,
+      "gemini_calls": 3,
+      "papers_read": 5,
+      "effects": [
+        "Headache",
+        "Neuropsychiatric adverse events / effects"
+      ],
+      "answer": "Based on the reviewed literature, the reported side effects and adverse events associated with montelukast include:\n\n* **Headache** (PMID: 9711449)\n* **Neuropsychiatric adverse events / effects** (PMIDs: 36948487, 39836401), which may include the use of neuropsychiatric medications (such as antidepressants, antipsychotics, anxiolytics, lithium, and ADHD medications) and hospital contacts or treatments with a neuropsychiatric diagnosis (PMID: 36948487).\n\nIf you or someone you know is experiencing bothersome symptoms or side effects from a medication, please consult a doctor or pharmacist for guidance.",
+      "searches": [
+        "montelukast side effects adverse events"
+      ],
+      "on_label": [
+        "headache"
+      ],
+      "not_on_label": [
+        "neuropsychiatric adverse events / effects"
+      ]
+    }
+  ]
+}

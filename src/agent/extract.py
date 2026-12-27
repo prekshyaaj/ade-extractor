@@ -92,26 +92,31 @@ def evidence_table(pairs):
     return sorted(rows, key=lambda row: row["n_papers"], reverse=True)
 
 
-# Piece 4: the tool that Gemini calls, which joins the pieces above
-def extract_ades(pmids: list[str], drug_names: list[str]):      # the LLM is told these types and the text below
-    """Find side effects of one drug in up to 5 papers from search_pubmed. Returns an evidence table for that
-    drug: each effect, how many papers name it, and the sentences with their paper IDs. In drug_names, give
-    every name of this one drug: generic first, then brand and short forms. For another drug, call this tool again."""
-    papers = efetch(pmids[:MAX_PAPERS])
+# Piece 4a: the pieces above joined together, used by the tool below and by the fixed script
+def read_papers(pmids, drug_names):
+    """Get these papers and find the drug's side effects in them. Returns the papers and the evidence table."""
+    papers = efetch(pmids)
     found = []
     for paper in papers:
         for sentence in drug_sentences(paper, drug_names):
             for pair in check_pairs(ask_qwen(sentence), sentence, drug_names):
                 found.append({"pmid": paper["pmid"], **pair, "sentence": sentence})
+    return papers, evidence_table(found)
 
-    table = evidence_table(found)
+
+# Piece 4b: the tool that Gemini calls
+def extract_ades(pmids: list[str], drug_names: list[str]):      # the LLM is told these types and the text below
+    """Find side effects of one drug in up to 5 papers from search_pubmed. Returns an evidence table for that
+    drug: each effect, how many papers name it, and the sentences with their paper IDs. In drug_names, give
+    every name of this one drug: generic first, then brand and short forms. For another drug, call this tool again."""
+    papers, table = read_papers(pmids[:MAX_PAPERS], drug_names)
     message = f"{len(papers)} papers read, {len(table)} possible side effects found."
     if len(pmids) > MAX_PAPERS:
         message += f" Only the first {MAX_PAPERS} papers were read. Call again for the others if you need them."
     if len(pmids) < MAX_PAPERS:     # too few papers can miss an important side effect (DEBUGGING.md, 3)
         message += (f" Only {len(papers)} papers were read. If search_pubmed found more that fit, call again with "
                     f"new ones before you answer, until {MAX_PAPERS} are read in total.")
-    if found:
+    if table:
         message += " Some may be wrong: use one only if its sentence really says the drug caused the effect."
     else:
         message += " This does not mean there are no side effects. Try other papers or other names for the drug."
