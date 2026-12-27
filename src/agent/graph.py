@@ -90,17 +90,20 @@ def limit(state):
 
 
 # Piece 6: check that every paper ID in the answer came from the evidence
+def cited_pmids(answer):
+    """The paper IDs written in an answer."""
+    cited = set(re.findall(r"\b\d{7,8}\b", answer))             # paper IDs usually have 7 or 8 digits
+    return cited | set(re.findall(r"PMIDs?:?\s*(\d+)", answer))  # older ones are shorter, but follow the word PMID
+
+
 def unknown_pmids(messages):
     """The paper IDs in the last message that are not in any evidence table."""
-    answer = messages[-1].text
-    cited = set(re.findall(r"\b\d{7,8}\b", answer))             # paper IDs usually have 7 or 8 digits
-    cited |= set(re.findall(r"PMIDs?:?\s*(\d+)", answer))       # older ones are shorter, but follow the word PMID
     known = set()
     for message in messages:
         if message.type == "tool":
             for row in json.loads(message.content).get("evidence", []):
                 known |= set(row["sentences"])                  # its keys are the paper IDs
-    return sorted(cited - known)
+    return sorted(cited_pmids(messages[-1].text) - known)
 
 
 # the fix node, which sends the answer back to the LLM once
