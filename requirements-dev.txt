@@ -7,3 +7,7 @@ torch
 transformers
 # PubMed search for the agent
 requests
+# the agent: graph, Gemini, and reading keys from .env
+langgraph
+langchain-google-genai
+python-dotenv

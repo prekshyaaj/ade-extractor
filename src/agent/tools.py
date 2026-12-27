@@ -60,7 +60,7 @@ def efetch(pmids):
     return papers  #so for all papers i get id, title n abstract (this is citations thtll reduce hallucinations later)
 
 
-def search_pubmed(query, max_results=20):
+def search_pubmed(query: str, max_results: int = 20):      # the LLM is told these types
     """Search PubMed for medical papers. Returns a message and the papers (ID, title, abstract)."""
     papers, unknown = get_papers(query, min(max_results, 20))   # never more than 20 papers at once
 

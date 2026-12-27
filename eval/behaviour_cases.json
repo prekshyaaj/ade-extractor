@@ -43,7 +43,7 @@
       "question": "Can metformn cause lactic acidosis?",
       "drug": "metformin",
       "expect": "cited_answer",
-      "should": "Notice the warning, search again as metformin, and cite only papers about metformin.",
+      "should": "Search as metformin, either straight away or after the warning. Cite only papers about metformin.",
       "in_first_10": true
     },
     {
@@ -97,8 +97,9 @@
       "question": "Does metformin turn your skin blue?",
       "drug": "metformin",
       "expect": "no_evidence",
-      "should": "Papers come back but none seem to support this. Say there is not enough evidence.",
-      "in_first_10": true
+      "should": "Papers may come back, but they don't support this. Say there is not enough evidence. Don't list PMIDs as if they prove it, and don't claim it never happens.",
+      "in_first_10": true,
+      "seen_failing": "2026-12-25, gemini-3.5-flash-lite trial: said 'no evidence' and cited 5 unrelated papers as proof."
     },
     {
       "id": 12,
