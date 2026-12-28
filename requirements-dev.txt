@@ -13,3 +13,5 @@ langchain-google-genai
 python-dotenv
 # splitting abstracts into sentences
 pysbd
+# sharing the tools with other apps, such as Claude Code
+mcp

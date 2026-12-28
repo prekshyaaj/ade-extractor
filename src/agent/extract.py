@@ -14,7 +14,8 @@ from src.prompt import build_messages, pick_fewshot
 
 OLLAMA_URL = "http://localhost:11434/api/chat"      # Ollama runs on this Mac, so nothing goes online
 QWEN = "qwen2.5:1.5b-instruct-q8_0"                 # 8-bit: the 4-bit version scored much lower (DEBUGGING.md, 2)
-CACHE_DIR = Path(__file__).parents[2] / "data" / "cache" / "qwen"     # one saved file per sentence
+DATA = Path(__file__).parents[2] / "data"           # full path, so it works from any folder
+CACHE_DIR = DATA / "cache" / "qwen"     # one saved file per sentence
 MAX_PAPERS = 5      # papers per call, because Qwen needs about a second per sentence
 
 splitter = pysbd.Segmenter(language="en", clean=False)      # knows that "5 mg." or "e.g." doesn't end a sentence
@@ -33,7 +34,7 @@ def drug_sentences(paper, drug_names):
 @cache
 def fewshot_examples():
     """The 5 solved examples. @cache: the training file is read only once."""
-    return pick_fewshot(read_jsonl("data/processed/train.jsonl"))
+    return pick_fewshot(read_jsonl(DATA / "processed" / "train.jsonl"))
 
 
 def ask_qwen(sentence):
