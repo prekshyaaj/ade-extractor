@@ -15,3 +15,5 @@ python-dotenv
 pysbd
 # sharing the tools with other apps, such as Claude Code
 mcp
+# saving chats
+langgraph-checkpoint-sqlite

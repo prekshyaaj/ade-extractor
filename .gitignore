@@ -2,6 +2,8 @@
 data/raw/
 data/processed/
 data/cache/
+# saved chats can hold private health questions
+data/chats/
 # training and export outputs
 runs/
 export/*.gguf
