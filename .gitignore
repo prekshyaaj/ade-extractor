@@ -4,6 +4,8 @@ data/processed/
 data/cache/
 # saved chats can hold private health questions
 data/chats/
+# medicine pack photos
+data/photos/
 # training and export outputs
 runs/
 export/*.gguf
