@@ -12,6 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
 from src.agent.extract import extract_ades
+from src.agent.memory import chat_for_llm, shorten
 from src.agent.tools import search_pubmed
 
 load_dotenv()       # reads the Gemini and LangSmith keys from .env
@@ -41,6 +42,9 @@ class State(TypedDict):
     messages: Annotated[list, add_messages]     # add_messages: add new messages, don't replace the old ones i.e. append to list
     steps: int                                  # how many times the LLM has been asked
     fixes: int                                  # how many times an answer was sent back for wrong paper IDs
+    summary: str                                # long chats only: the older questions in short
+    evidence: list                              # long chats only: the evidence behind those older answers
+    summarised: int                             # how many messages the summary covers
 
 
 # every tool the agent has: to add or remove a tool, change only this list
@@ -50,9 +54,14 @@ llm = ChatGoogleGenerativeAI(model=MODEL)       # no temperature: this model ign
 llm_with_tools = llm.bind_tools(list(TOOLS.values()))    # tells the LLM the tool's name, description and inputs
 
 
+# the memory node, which runs once per question and does nothing while the chat is short
+def memory(state):
+    return shorten(state, llm)
+
+
 # Piece 2: the planner node, where the LLM decides to search or to answer
 def planner(state):
-    reply = llm_with_tools.invoke([SystemMessage(SYSTEM_PROMPT)] + state["messages"])
+    reply = llm_with_tools.invoke([SystemMessage(SYSTEM_PROMPT)] + chat_for_llm(state))
     return {"messages": [reply], "steps": state["steps"] + 1}
 
 
@@ -111,7 +120,8 @@ def fix(state):
     wrong = ", ".join(unknown_pmids(state["messages"]))
     return {"fixes": state["fixes"] + 1, "messages": [HumanMessage(
         f"These paper IDs in your answer are not in the evidence from extract_ades: {wrong}. Write the full answer "
-        "again using only the evidence, and remove any claim it does not support. Don't mention this check.")]}
+        "again using only the evidence, and remove any claim it does not support. Don't mention this check.",
+        additional_kwargs={"from_code": True})]}        # so memory doesn't count it as a user question
 
 
 # the warn node, used if the fixed answer still has a wrong ID or no steps are left
@@ -123,13 +133,15 @@ def warn(state):
 
 # Piece 5: connect the boxes with arrows
 builder = StateGraph(State)
+builder.add_node("memory", memory)
 builder.add_node("planner", planner)
 builder.add_node("tools", tools)
 builder.add_node("limit", limit)
 builder.add_node("fix", fix)
 builder.add_node("warn", warn)
 
-builder.add_edge(START, "planner")
+builder.add_edge(START, "memory")
+builder.add_edge("memory", "planner")
 builder.add_conditional_edges("planner", next_step, ["tools", "limit", "fix", "warn", END])    # next_step picks one of these
 builder.add_edge("tools", "planner")        # the arrow back, which makes it a loop
 builder.add_edge("limit", END)
